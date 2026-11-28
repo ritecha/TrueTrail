@@ -915,7 +915,7 @@ The prototype requires further security, authentication, access-control, retenti
 
 ---
 
-# 28\. Future Enhancements
+# 26\. Future Enhancements
 
 1. Validate models using representative real-world datasets.
 2. Improve receiver-mule recall.
@@ -934,7 +934,7 @@ The prototype requires further security, authentication, access-control, retenti
 
 ---
 
-# 28\. References
+# 27\. References
 
 The supplied `TrueTrail_SUTRAM_2026_PPT.pdf` contains the project's reference list, including:
 
@@ -950,7 +950,7 @@ The complete citations and URLs should be taken from the supplied SUTRAM present
 
 ---
 
-# 29\. Team
+# 28\. Team
 
 **Team Name:** TrueTrail
 
@@ -961,7 +961,7 @@ The complete citations and URLs should be taken from the supplied SUTRAM present
 
 ---
 
-# 30\. Conclusion
+# 29\. Conclusion
 
 TrueTrail combines digital-forensics evidence preservation, multi-source normalization, entity correlation, machine learning, explainability, graph analysis, timeline reconstruction and investigator visualization into a single prototype workflow.
 
