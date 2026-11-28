@@ -713,45 +713,97 @@ The system is designed so that uncertainty can remain visible instead of being s
 
 The supplied project consists of multiple components.
 
-```
-TrueTrail/
-│
-├── Forensic Backend
-│   ├── routes
-│   ├── extraction
-│   ├── classification
-│   ├── mapping
-│   ├── disambiguation
-│   ├── normalization
-│   ├── validation
-│   ├── correlation
-│   ├── storage
-│   └── audit
-│
-├── Fraud Link Integrated
-│   ├── multi-format ingestion
-│   ├── network correlation
-│   ├── temporal/spatial analysis
-│   ├── ML inference
-│   ├── chain inference
-│   ├── canonical data
-│   └── outputs
-│
-├── Machine Learning
-│   ├── feature engineering
-│   ├── model training
-│   ├── evaluation
-│   ├── model artifacts
-│   └── SHAP reports
-│
-└── Frontend
-    ├── React/Vite
-    ├── investigation workspace
-    ├── graph
-    ├── timeline/map
-    ├── ledger
-    └── chat/agent
-```
+````
+# 21. Project Structure
+
+```text
+part4/
+├── export_for_frontend.py
+├── backend/
+│   ├── main.py                      # Main FastAPI entrypoint (mounts /jaya, /api/timeline, /agent)
+│   ├── agent.py                     # Case AI assistant (/agent/chat, /agent/health)
+│   ├── case_store.py                # Per-case forensic context loader from forensics.db
+│   ├── config.py                    # Evidence schemas, regex rules, and pipeline config
+│   ├── schemas.py                   # Pydantic canonical models
+│   ├── integrity.py                 # SHA-256 hashing & audit chain helpers
+│   ├── report.py                    # BSA Section 63 PDF report generator
+│   ├── requirements.txt
+│   ├── test_agent.py
+│   ├── app/                         # Forensic Ingestion & Correlation Engine (/jaya)
+│   │   ├── main.py
+│   │   ├── db.py                    # SQLite persistence layer (forensics.db)
+│   │   ├── storage.py               # Write-once vault & custody logging
+│   │   ├── detector.py              # Magic-byte file type detection
+│   │   ├── pipeline.py              # Stages 1–8 ingestion orchestrator
+│   │   ├── classifier.py            # Evidence source classifier
+│   │   ├── mapper.py                # Multi-rung column/field mapper
+│   │   ├── normalizer.py            # Timestamp, amount, phone, IP normalization
+│   │   ├── disambiguator.py         # Entity extraction & disambiguation
+│   │   ├── validator.py             # Running-balance & format validation
+│   │   ├── correlation.py           # Cross-source entity correlation graph
+│   │   ├── ai_service.py            # Optional Gemini / Ollama fallback service
+│   │   ├── extractors/              # Format-specific parsers
+│   │   │   ├── base.py
+│   │   │   ├── csv_extractor.py
+│   │   │   ├── xlsx_extractor.py
+│   │   │   ├── pdf_extractor.py
+│   │   │   ├── json_extractor.py
+│   │   │   └── ocr_extractor.py
+│   │   └── routes/
+│   │       ├── ingest.py            # /api/v1/evidence/upload, /jobs, /verify, /certificate
+│   │       ├── records.py           # /api/v1/records/transactions, /calls
+│   │       ├── correlate.py         # /api/v1/correlate/graph, /timeline
+│   │       ├── audit.py             # Custody & audit endpoints
+│   │       ├── review.py            # Human-in-the-loop review queue
+│   │       └── ml_results.py        # ML accounts & chains endpoints
+│   ├── truetrail/                   # Timeline & Spatial Analysis Module (/api/timeline)
+│   │   ├── api.py
+│   │   ├── config.py
+│   │   ├── loaders.py
+│   │   ├── sessions.py
+│   │   ├── correlate.py
+│   │   ├── timeline.py
+│   │   ├── geo.py
+│   │   └── timeutil.py
+│   ├── data/                        # Sample forensic datasets, SQLite DB & write-once vault
+│   │   ├── forensics.db
+│   │   ├── upi_logs.csv
+│   │   ├── cdr.csv
+│   │   ├── ipdr.csv
+│   │   ├── bank_statement.xlsx
+│   │   ├── device_dump.json
+│   │   ├── ground_truth.json
+│   │   └── vault/
+│   └── tests/
+│       └── test_pipeline.py
+└── frontend/                        # React + Vite Investigation Workspace
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    └── src/
+        ├── App.jsx                  # Clerk auth, Guest mode & workspace routing
+        ├── main.jsx
+        ├── store.js                 # Case state & Demo Case seed
+        ├── graphLogic.js            # 2D Force Graph & Engine Graph builder
+        ├── investigators.js
+        ├── supabaseClient.js
+        ├── RippleBackground.jsx
+        ├── SkiperText.jsx
+        ├── App.css / index.css / theme.css / ui.css / effects.css / agent.css
+        └── components/
+            ├── Header.jsx
+            ├── About.jsx
+            ├── Workspaces.jsx       # Case grid & New Case creation modal
+            ├── WorkspaceView.jsx    # Overview, tabs & data orchestration
+            ├── UploadCard.jsx       # Multi-format evidence uploader + job polling
+            ├── Ledger.jsx           # Chain of Custody & SHA-256 verification
+            ├── GraphView.jsx        # Interactive 2D Graph & Engine Graph explorer
+            ├── TimeMap.jsx          # Chronological snake timeline
+            ├── GeoMap3D.jsx         # 3D MapLibre geospatial pillars & curved arcs
+            ├── AgentChat.jsx        # Case AI assistant drawer
+            ├── GroupChat.jsx        # Team chat
+            └── TiltCard.jsx
+````
 
 ---
 
