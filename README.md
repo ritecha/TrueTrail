@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Overview
+## 1\. Overview
 
 TrueTrail is an AI-powered cyber-investigation and digital-forensics prototype designed to correlate heterogeneous financial and digital evidence, reconstruct fraud incidents, detect suspicious mule accounts and transaction chains, and provide investigators with an evidence-linked visual investigation workspace.
 
@@ -28,7 +28,7 @@ The system combines:
 
 ### Core Pipeline
 
-```text
+```
 Evidence Upload
       ↓
 SHA-256 + Custody Logging
@@ -49,7 +49,7 @@ Fund-Flow / Chain Reconstruction
       ↓
 FastAPI Services
       ↓
-React/Vite Investigation Workspace
+React Investigation Workspace
       ↓
 Graph + Timeline + Map + Ledger
       ↓
@@ -58,7 +58,7 @@ Evidence-Linked Findings
 
 ---
 
-# 2. Problem Statement
+# 2\. Problem Statement
 
 Digital-payment fraud investigations often require evidence from multiple independent sources such as banks, UPI systems, telecom records, IP addresses, devices and transaction records.
 
@@ -78,7 +78,7 @@ TrueTrail attempts to convert these disconnected evidence sources into a unified
 
 The platform is designed to help investigators move from:
 
-```text
+```
 Individual Evidence
         ↓
 Connected Entities
@@ -96,7 +96,7 @@ Investigation Findings
 
 ---
 
-# 3. Objectives
+# 3\. Objectives
 
 The major objectives of TrueTrail are:
 
@@ -116,13 +116,12 @@ The major objectives of TrueTrail are:
 14. Explain ML predictions using SHAP.
 15. Provide investigators with an interactive workspace.
 16. Keep AI-generated interpretation separate from raw evidence.
-17. Provide human review for ambiguous or high-impact findings.
 
 ---
 
-# 4. System Architecture
+# 4\. System Architecture
 
-```text
+```
                     ┌─────────────────────────┐
                     │      Evidence Sources   │
                     │ CSV XLSX PDF JSON OCR   │
@@ -175,7 +174,7 @@ The major objectives of TrueTrail are:
                                  │
                                  ▼
                     ┌─────────────────────────┐
-                    │ React/Vite Investigator │
+                    │ React Investigator │
                     │ Graph / Timeline / Map   │
                     │ Ledger / Chat / Reports  │
                     └─────────────────────────┘
@@ -183,7 +182,7 @@ The major objectives of TrueTrail are:
 
 ---
 
-# 5. Technology Stack
+# 5\. Technology Stack
 
 ## Backend
 
@@ -258,13 +257,10 @@ The major objectives of TrueTrail are:
 ## Frontend
 
 - React
-- Vite
 - JavaScript/JSX
 - React Force Graph
 - React Leaflet
 - Framer Motion
-- GSAP
-- Lenis
 
 ## AI Integration
 
@@ -277,13 +273,13 @@ The project contains integration points for:
 
 ---
 
-# 6. Data Flow
+# 6\. Data Flow
 
 ## Step 1 — Evidence Upload
 
 The investigator uploads evidence files such as:
 
-```text
+```
 CSV
 XLSX
 JSON
@@ -301,7 +297,7 @@ The system determines the appropriate extraction method.
 
 Before analysis, the system can calculate a SHA-256 hash and preserve the original evidence.
 
-```text
+```
 Original Evidence
        ↓
 SHA-256 Hash
@@ -321,7 +317,7 @@ Different extraction pipelines are used for different formats.
 
 Examples:
 
-```text
+```
 CSV / TXT
    ↓
 Pandas / Parser
@@ -347,7 +343,7 @@ JSON Parser
 
 ---
 
-# 7. Normalization and Mapping
+# 7\. Normalization and Mapping
 
 Different banks, telecom providers and evidence sources may use different column names for the same concept.
 
@@ -363,7 +359,7 @@ The mapping layer uses techniques such as:
 
 Example:
 
-```text
+```
 "Acct No."
 "Account Number"
 "A/C Number"
@@ -378,7 +374,7 @@ The system is designed to preserve ambiguous mappings instead of silently guessi
 
 ---
 
-# 8. Canonical Evidence Store
+# 8\. Canonical Evidence Store
 
 After extraction and normalization, evidence is converted into canonical records.
 
@@ -396,7 +392,7 @@ Examples include:
 
 Conceptually:
 
-```text
+```
 Raw Evidence
      ↓
 Extracted Records
@@ -410,13 +406,13 @@ Correlation
 
 ---
 
-# 9. Cross-Source Correlation
+# 9\. Cross-Source Correlation
 
 TrueTrail connects entities using shared identifiers and relationships.
 
 Example:
 
-```text
+```
                  ┌─────────────┐
                  │   Account   │
                  └──────┬──────┘
@@ -446,13 +442,13 @@ Correlation can include:
 
 ---
 
-# 10. Temporal Analysis
+# 10\. Temporal Analysis
 
 Events are aligned using normalized timestamps.
 
 The system can investigate relationships such as:
 
-```text
+```
 Phone Call
       ↓
 Short Time Interval
@@ -466,7 +462,7 @@ It should not automatically be interpreted as proof of criminal intent.
 
 ---
 
-# 11. Spatial Analysis
+# 11\. Spatial Analysis
 
 Where geographic information exists, TrueTrail can correlate:
 
@@ -479,7 +475,7 @@ This allows investigators to explore whether multiple events have meaningful spa
 
 ---
 
-# 12. Graph Analysis
+# 12\. Graph Analysis
 
 NetworkX is used to represent connected entities and relationships.
 
@@ -502,7 +498,7 @@ Edges can represent:
 
 Example:
 
-```text
+```
 Victim
   │
   ▼
@@ -526,31 +522,31 @@ Graph analysis supports:
 
 ---
 
-# 13. Machine Learning
+# 13\. Machine Learning
 
 The supplied ML component contains four major XGBoost models:
 
-### 1. Transaction Fraud
+### 1\. Transaction Fraud
 
 Identifies suspicious or potentially fraudulent transactions.
 
-### 2. Sender Mule
+### 2\. Sender Mule
 
 Estimates whether a sending account exhibits mule-like behavior.
 
-### 3. Receiver Mule
+### 3\. Receiver Mule
 
 Estimates whether a receiving account exhibits mule-like behavior.
 
-### 4. Developing Chain
+### 4\. Developing Chain
 
 Identifies suspicious developing transaction chains.
 
 ---
 
-# 14. ML Pipeline
+# 14\. ML Pipeline
 
-```text
+```
 Dataset
    ↓
 Feature Engineering
@@ -574,12 +570,12 @@ The supplied implementation also includes feature validation, leakage checks, ov
 
 ---
 
-# 15. ML Test Results
+# 15\. ML Test Results
 
 The supplied test reports contain:
 
 | Model             | Test Rows | Precision | Recall |    F1 | PR-AUC | ROC-AUC |
-| ----------------- | --------: | --------: | -----: | ----: | -----: | ------: |
+| :---------------- | --------: | --------: | -----: | ----: | -----: | ------: |
 | Transaction Fraud |    35,859 |     78.3% |  49.7% | 60.8% |  69.5% |   95.5% |
 | Sender Mule       |    35,859 |     89.6% |  76.4% | 82.5% |  87.6% |   97.6% |
 | Receiver Mule     |    35,859 |     62.2% |  30.1% | 40.6% |  44.0% |   82.1% |
@@ -593,19 +589,19 @@ Therefore, these results demonstrate prototype/model behavior and must not be pr
 
 ---
 
-# 16. SHAP Explainability
+# 16\. SHAP Explainability
 
 SHAP is used to identify the contribution of features to ML predictions.
 
 Instead of only showing:
 
-```text
+```
 Risk = HIGH
 ```
 
 the system can provide feature-level explanation such as:
 
-```text
+```
 High Risk
 
 Contributing factors:
@@ -619,30 +615,7 @@ SHAP explains model behavior; it does not independently establish causation or c
 
 ---
 
-# 17. Integrated System Results
-
-The supplied integrated artifacts contain the following outputs:
-
-| Artifact                       | Result |
-| ------------------------------ | -----: |
-| Canonical transactions         |    108 |
-| Canonical calls                |  1,176 |
-| Evidence items                 |      4 |
-| Rejected rows                  |      8 |
-| Network nodes                  |    185 |
-| Network edges                  |    592 |
-| Communities                    |      7 |
-| Isolated accounts              |      0 |
-| Circular fund-flow paths       |     10 |
-| Priority/trace fund-flow paths |     10 |
-| Spatial correlations           |  1,588 |
-| Temporal correlations          |      0 |
-
-These values represent outputs from the supplied prototype artifacts.
-
----
-
-# 18. Investigation Workspace
+# 17\. Investigation Workspace
 
 The frontend provides an investigator-oriented workspace containing functionality around:
 
@@ -660,13 +633,13 @@ The frontend uses React/Vite and includes graph and mapping components.
 
 ---
 
-# 19. AI Investigation Layer
+# 18\. AI Investigation Layer
 
 TrueTrail contains integration points for local and external AI models.
 
 The intended workflow is:
 
-```text
+```
 Evidence
    ↓
 Deterministic Processing
@@ -688,11 +661,11 @@ AI output should not silently modify or replace raw forensic evidence.
 
 ---
 
-# 20. Forensic Integrity
+# 19\. Forensic Integrity
 
 The system maintains a separation between evidence and interpretation.
 
-```text
+```
 RAW EVIDENCE
       ↓
 HASH + PRESERVE
@@ -721,7 +694,7 @@ Important integrity mechanisms include:
 
 ---
 
-# 21. Human Review
+# 20\. Human Review
 
 Human review is particularly important for:
 
@@ -736,11 +709,11 @@ The system is designed so that uncertainty can remain visible instead of being s
 
 ---
 
-# 22. Project Structure
+# 21\. Project Structure
 
 The supplied project consists of multiple components.
 
-```text
+```
 TrueTrail/
 │
 ├── Forensic Backend
@@ -782,7 +755,7 @@ TrueTrail/
 
 ---
 
-# 23. Testing and Validation
+# 22\. Testing and Validation
 
 The supplied source includes testing and validation utilities for areas such as:
 
@@ -802,13 +775,13 @@ This supports validation of the processing and ML pipeline beyond simple manual 
 
 ---
 
-# 24. Running the Project
+# 23\. Running the Project
 
 Because the supplied project contains multiple components, commands should be executed from the relevant component directory.
 
 ## Python Dependencies
 
-```bash
+```sh
 pip install -r requirements.txt
 ```
 
@@ -816,18 +789,18 @@ pip install -r requirements.txt
 
 Use the configured application entry point:
 
-```bash
+```sh
 uvicorn <app_module>:app --reload
 ```
 
-## React/Vite Frontend
+## React Frontend
 
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-## Machine Learning
+Machine Learning
 
 The ML component contains scripts for:
 
@@ -842,7 +815,7 @@ Run the supplied scripts from the ML project directory.
 
 ---
 
-# 25. Deployment
+# 24\. Deployment
 
 The supplied project references deployment/testing through technologies and services including:
 
@@ -866,7 +839,7 @@ A production deployment would additionally require:
 
 ---
 
-# 26. Limitations
+# 25\. Limitations
 
 ### Synthetic ML Dataset
 
@@ -880,10 +853,6 @@ The receiver-mule model has comparatively low recall in the supplied test result
 
 The supplied integrated artifact reports zero temporal correlations. This should be investigated against the available evidence and timestamps rather than artificially creating relationships.
 
-### OCR
-
-OCR is not perfectly accurate. OCR-derived evidence requires confidence-aware processing and human verification.
-
 ### AI
 
 AI-generated interpretations must be verified and should not automatically become authoritative forensic findings.
@@ -894,7 +863,7 @@ The prototype requires further security, authentication, access-control, retenti
 
 ---
 
-# 27. Future Enhancements
+# 28\. Future Enhancements
 
 1. Validate models using representative real-world datasets.
 2. Improve receiver-mule recall.
@@ -913,7 +882,7 @@ The prototype requires further security, authentication, access-control, retenti
 
 ---
 
-# 28. References
+# 28\. References
 
 The supplied `TrueTrail_SUTRAM_2026_PPT.pdf` contains the project's reference list, including:
 
@@ -929,11 +898,9 @@ The complete citations and URLs should be taken from the supplied SUTRAM present
 
 ---
 
-# 29. Team
+# 29\. Team
 
 **Team Name:** TrueTrail
-
-The supplied SUTRAM presentation lists:
 
 - **Dhruvika Verma** — Team Leader
 - **Manya Mehta** — Member
@@ -942,13 +909,13 @@ The supplied SUTRAM presentation lists:
 
 ---
 
-# 30. Conclusion
+# 30\. Conclusion
 
 TrueTrail combines digital-forensics evidence preservation, multi-source normalization, entity correlation, machine learning, explainability, graph analysis, timeline reconstruction and investigator visualization into a single prototype workflow.
 
 The overall investigation pipeline is:
 
-```text
+```
 UPLOAD
   ↓
 SHA-256 + CUSTODY
@@ -972,14 +939,4 @@ INVESTIGATOR REVIEW
 
 The central design principle is to make complex digital-fraud investigations faster while maintaining evidence traceability, explainability and human control over ambiguous and AI-assisted findings.
 
----
-
-## Deliverables
-
-The project documentation package contains:
-
-- `TrueTrail_Technical_Documentation.docx`
-- `truetrail_architecture.png`
-- `truetrail_data_flow.png`
-- `TrueTrail_Editable_Diagrams.pptx`
-- `README.md` — this document
+&nbsp;
